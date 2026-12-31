@@ -1,0 +1,32 @@
+{
+  "candidate_count": 162,
+  "validation_eligible_count": 7,
+  "rule_selection_status": "formal_rule_selected",
+  "primary_rule": {
+    "threshold": 0.2,
+    "smoothing": 5,
+    "min_run": 3
+  },
+  "primary_rule_origin": "formal_validation_within_budget",
+  "formal_rule": {
+    "threshold": 0.2,
+    "smoothing": 5,
+    "min_run": 3
+  },
+  "formal_validation_metrics": {
+    "val_N_events": 80,
+    "val_exposure_hours": 0.41761111111111116,
+    "val_event_hits_association_main": 2,
+    "val_timely_hits_main": 2,
+    "val_non_event_episodes": 0,
+    "val_non_event_rate_per_hour": 0.0
+  },
+  "training_only_diagnostic_fallback": {
+    "threshold": 0.95,
+    "smoothing": 1,
+    "min_run": 2
+  },
+  "fallback_uses_training_budget": true,
+  "selection_axis": "event hits first, then timely hits, then fewer non-event episodes, then higher threshold/smooth/min_run",
+  "test_labels_used": false
+}

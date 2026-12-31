@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "protocol_id": "bathroom-fall-replication-v1",
+  "rule_selection_status": "formal_rule_selected",
+  "primary_rule": {
+    "threshold": 0.2,
+    "smoothing": 5,
+    "min_run": 3
+  },
+  "primary_rule_origin": "formal_validation_within_budget",
+  "formal_rule": {
+    "threshold": 0.2,
+    "smoothing": 5,
+    "min_run": 3
+  },
+  "P01_train_rows": 22810,
+  "P01_train_positive_rows": 1356,
+  "P01_train_records": 24,
+  "P01_validation_records": 15,
+  "P02_records": 33,
+  "P02_score_count": 21117,
+  "P02_exposure_hours_decision_time": 1.173166666666667,
+  "P02_timing": {
+    "primary_all_annotated_p02": {
+      "N": 301,
+      "H_0.5s": 205,
+      "H_1s": 207,
+      "recall_0.5s_percent": 68.10631229235881,
+      "recall_1s_percent": 68.77076411960132,
+      "delta_pp_1s_minus_0.5s": 0.6644518272425249,
+      "newly_timely_at_1s": 2,
+      "onset_before_first_ready_events": 10,
+      "deadline_1s_after_record_coverage_events": 0
+    },
+    "sensitivity_fully_monitorable": {
+      "N": 291,
+      "H_0.5s": 205,
+      "H_1s": 207,
+      "recall_0.5s_percent": 70.44673539518901,
+      "recall_1s_percent": 71.1340206185567,
+      "delta_pp_1s_minus_0.5s": 0.6872852233676976,
+      "newly_timely_at_1s": 2,
+      "onset_before_first_ready_events": 0,
+      "deadline_1s_after_record_coverage_events": 0
+    },
+    "definitions": {
+      "primary_all_annotated_p02": "all annotated falls in included P02 records; startup events retained and counted according to observed first-ready times",
+      "fully_monitorable": "onset >= first score time (2.0 s) and end+1.0 <= end of last decision coverage; the same subset is used for both deadlines",
+      "timely": "any first alarm output-ready time within closed [onset, end+delta]"
+    }
+  },
+  "P02_attribution": {
+    "evidence_operation": "fixed P02 generated alarm episodes; only counterfactual attribution definitions change; no score/threshold/alarm regeneration",
+    "rule": {
+      "threshold": 0.2,
+      "smoothing": 5,
+      "min_run": 3
+    },
+    "N_alarm_episodes": 232,
+    "T_hours_decision_time": 1.173166666666667,
+    "all_episodes": 232,
+    "event_associated": 214,
+    "non_event_all": 18,
+    "confirmed_false_alarm": 14,
+    "recovery_associated_primary": 0,
+    "annotation_indeterminate": 4,
+    "non_event_overlapping_getup_recovery": 0,
+    "non_event_rate_per_hour": 15.34308850689018,
+    "confirmed_false_alarm_rate_per_hour": 11.933513283136806,
+    "recovery_associated_rate_per_hour": 0.0,
+    "annotation_indeterminate_rate_per_hour": 3.4095752237533734,
+    "getup_only_sensitivity": {
+      "recovery_count_if_getup_only_is_recovery": 0,
+      "rate_per_hour": 0.0,
+      "note": "Counts non-event episodes overlapping the get-up-only post-fall recovery set; primary category counts still use lying+get-up priority. This is not a separately reclassified confirmed-FAR denominator."
+    },
+    "rate_difference_all_minus_confirmed_per_hour": 3.4095752237533734,
+    "rate_difference_explained_by_recovery_plus_indeterminate_per_hour": 3.4095752237533734
+  },
+  "negative_controls": [
+    {
+      "control_role": "negative_p03",
+      "records": 6,
+      "alarm_episodes": 106,
+      "exposure_hours_decision_time": 0.2437777777777778,
+      "alarm_episodes_per_hour": 434.8222424794895
+    },
+    {
+      "control_role": "negative_empty",
+      "records": 5,
+      "alarm_episodes": 0,
+      "exposure_hours_decision_time": 0.08055555555555556,
+      "alarm_episodes_per_hour": 0.0
+    }
+  ],
+  "interpretation_boundary": [
+    "new RD representation; not a transfer test of the original 211-dimensional point-cloud model",
+    "only one participant (P02) provides held-out fall events; not population/device external validation",
+    "all outputs are continuous-alarm evaluation on simulated/protocolized bathroom activities"
+  ],
+  "finished_utc": "2026-12-28T05:53:54.511284+00:00"
+}

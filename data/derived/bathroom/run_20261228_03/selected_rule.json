@@ -1,0 +1,5 @@
+{
+  "threshold": 0.2,
+  "smoothing": 5,
+  "min_run": 3
+}

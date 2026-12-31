@@ -1,0 +1,124 @@
+{
+  "protocol_id": "bathroom-fall-replication-v1",
+  "frozen_date": "2026-12-27",
+  "dataset_doi": "10.5281/zenodo.23087458",
+  "license_note": "Dataset CC BY 4.0; derived manifest provided by the user.",
+  "sampling_hz": 20,
+  "first_score_zero_based_frame": 40,
+  "first_score_time_s": 2.0,
+  "score_step_frames": 4,
+  "score_step_s": 0.2,
+  "score_exposure_s_per_score": 0.2,
+  "feature": {
+    "representation": "RD_magnitude_only",
+    "transform": "ln(1 + abs(RD))",
+    "spatial_pool": "np.array_split range51 into6, Doppler128 into8; arithmetic mean",
+    "causal_window_zero_based": "end-39..end inclusive",
+    "temporal_statistics": [
+      "mean",
+      "population_std_ddof0"
+    ],
+    "dimension": 96,
+    "uses_future_frames": false,
+    "uses_label_centered_windows": false
+  },
+  "classifier": {
+    "type": "HistGradientBoostingClassifier",
+    "learning_rate": 0.06,
+    "max_iter": 250,
+    "max_leaf_nodes": 31,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "training_target": "1 iff score_time in [fall_onset, fall_end); record-local; no test targets.",
+  "qc": {
+    "excluded_whole_record": "TOP_SPRAY/0shower_fall_front_p01_run01",
+    "reason": "radar ends at 53.95 s but reference labels run to 187.23833 s; 26 starts beyond radar coverage"
+  },
+  "rule_search": {
+    "thresholds": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "smoothing_scores": [
+      1,
+      3,
+      5
+    ],
+    "min_run_scores": [
+      1,
+      2,
+      3
+    ],
+    "n_candidates": 162,
+    "validation_budget_non_event_per_hour": 2.0,
+    "eligibility": "validation event hits >= 1 and validation non-event rate <= 2/h",
+    "selection_lexicographic": [
+      "max validation event hits (coverage intersects onset..end+1)",
+      "max validation timely hits at delta=1",
+      "min validation non-event episode count",
+      "max threshold",
+      "max smoothing",
+      "max min_run"
+    ],
+    "if_no_feasible_rule": "Do not silently tune on test. Report formal infeasibility; use the separately training-only frozen diagnostic fallback, clearly labeled exploratory.",
+    "diagnostic_fallback": "Same lexicographic criterion on TRAIN ONLY, first within its 2/h budget if any event hit exists; otherwise unrestricted by rate. Never reads P02 labels."
+  },
+  "alarm_decoder": {
+    "smoothed_score": "mean of current and previous smoothing-1 scores within the same record; undefined before full window",
+    "qualifying": "finite smoothed score >= threshold",
+    "run": "maximal consecutive qualifying score indices with no break",
+    "ready_time": "time of the min_run-th score in a qualifying run",
+    "coverage": "[ready_time, last qualifying score time + 0.2 s], closed",
+    "alignment_matches_official_frames_1_based": "score frame f=i+1 uses MATLAB frames f-39..f; first score at f41,t2.0s"
+  },
+  "primary_timing": {
+    "event_set": "all falls in included P02 records, same N for both deadlines; startup events retained",
+    "criterion": "first alarm ready time within closed [fall onset, fall end + delta]",
+    "delta_main_s": 1.0,
+    "delta_short_prespecified_s": 0.5,
+    "sensitivity_subset": "fully monitorable: onset >= first score time and end + delta_main <= last decision coverage",
+    "difference_pp": "100 * (H(1.0) - H(0.5)) / N",
+    "constraint": "A wider interval cannot have fewer timely hits; direction is not evidence of validation."
+  },
+  "primary_attribution": {
+    "fixed": "P02 alarm episodes from the frozen rule, their ready times, and P02 decision-time exposure T",
+    "event_association": "first match any episode coverage intersect [fall onset, fall end + 1.0]",
+    "non_event_order": [
+      "recovery-associated: unmatched episode coverage intersects lying or get-up interval following a fall and before next fall/standing boundary",
+      "annotation-indeterminate: otherwise, episode coverage is not wholly inside the union of annotated intervals",
+      "confirmed false alarm: otherwise"
+    ],
+    "recovery_sensitivity": "repeat recovery association using Fall down and get up only; lying remains non-event",
+    "rates": "episode count / T_hours; confirmed is a component, not a substitute for all non-event alarms"
+  },
+  "secondary_diagnostics": {
+    "negative_controls": "P03 crouch and annotated empty room: separate alarm counts/exposure/rate, not pooled into P02 denominators",
+    "unsupervised_records": "six records without temporal labels are excluded from supervised evaluation and confirmed-FAR denominators",
+    "not_in_v1": [
+      "monitoring-scope sensitivity (optional; needs adequate annotation support and separate decoding)",
+      "RF ranking replication",
+      "missing-frame intervention",
+      "environment adaptation",
+      "TCN comparison"
+    ]
+  }
+}

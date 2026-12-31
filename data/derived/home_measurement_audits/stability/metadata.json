@@ -1,0 +1,42 @@
+{
+  "analysis": "v5_measurement_stability_per_subject",
+  "execution": "user-run secondary analysis; read-only inputs",
+  "unit_of_resampling": "held-out subject; leave-one-subject-out is descriptive",
+  "models": [
+    "hgb",
+    "rf",
+    "xgb",
+    "lr"
+  ],
+  "scopes": [
+    "label_retained",
+    "continuously_valid",
+    "all_candidates"
+  ],
+  "subjects": [
+    "sub-A",
+    "sub-B",
+    "sub-C",
+    "sub-D"
+  ],
+  "inputs": {
+    "formal_per_person": {
+      "path": "/mnt/e/跌倒检测/04_Experiments/mmadl_geom_v1/v5_three_tier_evaluation_1s_backward/evaluation_from_complete_score_archive_label1s/formal_main/per_person_test.csv",
+      "sha256": "8ca76cdfd7d1e4d87d9d6307725844c3b1f76a267289b79535ed319b4c04e469"
+    },
+    "diagnostic_per_person": {
+      "path": "/mnt/e/跌倒检测/04_Experiments/mmadl_geom_v1/v5_three_tier_evaluation_1s_backward/evaluation_from_complete_score_archive_label1s/frozen_rule_diagnostic/per_person_test.csv",
+      "sha256": "a3c4a5f1ef1dea5e68b15aba66c5a40a4ab1d42289a66c6f81018b75fc2f5c2d"
+    }
+  },
+  "no_model_fitting_or_rule_reselection": true,
+  "outputs": {
+    "stability_range_per_subject.csv": "06d4f750e224c88380f2c5766565414d92ed3826ab448c726f80c973908b76b7",
+    "stability_range_pooled.csv": "cece561e506bd5e883e3d30b698609af6499f3937398b955122652c19cc0df1d",
+    "stability_range_leave_one_subject_out.csv": "e06ad3f9ad66bd2cd7dce59713f739a0fa4b87a76c48a65905835f59899fb74f",
+    "stability_range_contrasts.csv": "01c17c2d7abc70185b3ac907791d3b3550ed043c425e0174cfca8a3ab287f693",
+    "stability_attribution_per_subject.csv": "957409a17690c5c656ff345bcf69ec4e2129b9178f5662b28fbfb45b57d2a423",
+    "stability_attribution_leave_one_subject_out.csv": "4cf212d6be3ec16a10e05d9dd73910b4924c121925f4b984ec3d5e80c681f99d",
+    "stability_attribution_hgb_rf_contrasts.csv": "1871518acc03f4ae930fe4358b15421fea1a5eb0d6bd274911269cccc0835321"
+  }
+}

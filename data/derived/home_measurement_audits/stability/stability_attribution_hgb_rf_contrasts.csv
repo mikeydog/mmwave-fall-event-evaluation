@@ -1,0 +1,6 @@
+﻿left_out,hgb_confirmed_count,hgb_non_event_count,hgb_hours,hgb_confirmed_rate,hgb_non_event_rate,rf_confirmed_count,rf_non_event_count,rf_hours,rf_confirmed_rate,rf_non_event_rate,lower_confirmed_rate_model,lower_non_event_rate_model,hgb_worse_than_rf_for_non_event_rate,hgb_better_than_rf_for_confirmed_rate,point_estimate_ranking_reverses_between_two_accountings
+none__all_subjects,2,6,2.97522222222,0.672218695149,2.01665608545,4,4,2.97522222222,1.3444373903,1.3444373903,hgb,rf,True,True,True
+sub-A,1,3,2.20716666667,0.453069546175,1.35920863853,3,3,2.20716666667,1.35920863853,1.35920863853,hgb,tie,False,True,False
+sub-B,2,5,2.00677777778,0.996622556891,2.49155639223,4,4,2.00677777778,1.99324511378,1.99324511378,hgb,rf,True,True,True
+sub-C,1,4,2.3255,0.430015050527,1.72006020211,1,1,2.3255,0.430015050527,0.430015050527,tie,rf,True,False,False
+sub-D,2,6,2.38622222222,0.838144905942,2.51443471782,4,4,2.38622222222,1.67628981188,1.67628981188,hgb,rf,True,True,True

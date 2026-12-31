@@ -1,0 +1,41 @@
+{
+  "schema": "v14-final-figures-manifest-1",
+  "generated_from": "frozen numerical records and published external user evidence; no new experiments",
+  "figures": {
+    "1": {
+      "file": "figures/fig1_pointcloud_height_density.png",
+      "bytes": 159757,
+      "sha256": "a66318f0d0155e2fb604e2c6ceccad198dbd0bd991c87147f94c7cf2c29de214"
+    },
+    "2": {
+      "file": "figures/fig2_protocol_flow.png",
+      "bytes": 161026,
+      "sha256": "a4b07d5c3d66852978ed31b652d22edce64772f80013f33a0e74f17e48f2ae58"
+    },
+    "3": {
+      "file": "figures/fig3_model_performance_paired.png",
+      "bytes": 198327,
+      "sha256": "900e2663efd701ef563e8744c78f4d20582a705276a00118268e6939ed37cb34"
+    },
+    "4": {
+      "file": "figures/fig4_decision_time_sensitivity.png",
+      "bytes": 193624,
+      "sha256": "7243743f30bc3a1afd793345a979b332b36f249e852eb51d34466bc463cb6cf1"
+    },
+    "5": {
+      "file": "figures/fig5_missing_frame_degradation.png",
+      "bytes": 166938,
+      "sha256": "2a2859a5a81e45463f76a504dbb6e1352ce9e43447be8b1e3de80a67944ae2e7"
+    },
+    "6": {
+      "file": "figures/fig6_external_replication.png",
+      "bytes": 247625,
+      "sha256": "1e9b001cee93745d3f2298cd893fbdac5b466ba6f2c58b9bd397254bbdbd5513"
+    },
+    "7": {
+      "file": "figures/fig7_budget_resolution_tolerance.png",
+      "bytes": 158207,
+      "sha256": "cbd21872e60862a4f03711c37cd4efb3d7bc13df61be1e0adbe0a0c1ea749b82"
+    }
+  }
+}

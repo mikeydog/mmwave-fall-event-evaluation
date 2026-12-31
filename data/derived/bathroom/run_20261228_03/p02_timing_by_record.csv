@@ -1,0 +1,13 @@
+﻿record,collection,primary_N,primary_H_0.5s,primary_H_1s,primary_delta_pp,fully_monitorable_N,fully_monitorable_H_0.5s,fully_monitorable_H_1s,fully_monitorable_delta_pp
+SIDE_SPRAY/1shower_mode_a_fall_p02,SIDE_SPRAY,17,0,0,0.0,16,0,0,0.0
+SIDE_SPRAY/1shower_mode_b_fall_p02,SIDE_SPRAY,16,1,1,0.0,15,1,1,0.0
+SIDE_SPRAY/1shower_mode_c_fall_p02,SIDE_SPRAY,16,2,2,0.0,15,2,2,0.0
+SIDE_SPRAY/1shower_mode_d_fall_p02,SIDE_SPRAY,15,0,0,0.0,14,0,0,0.0
+SIDE_SPRAY/1shower_mode_e_fall_p02,SIDE_SPRAY,16,0,0,0.0,15,0,0,0.0
+TOP_SPRAY/0shower_fall_front_p02,TOP_SPRAY,18,17,17,0.0,17,17,17,0.0
+TOP_SPRAY/0shower_fall_left_p02_run01,TOP_SPRAY,31,27,27,0.0,31,27,27,0.0
+TOP_SPRAY/0shower_fall_left_p02_run02,TOP_SPRAY,20,18,18,0.0,19,18,18,0.0
+TOP_SPRAY/0shower_fall_right_p02_run01,TOP_SPRAY,30,29,29,0.0,29,29,29,0.0
+TOP_SPRAY/0shower_fall_right_p02_run02,TOP_SPRAY,20,16,17,5.0,19,16,17,5.2631578947368425
+TOP_SPRAY/1shower_fall_left_p02,TOP_SPRAY,51,45,46,1.9607843137254901,50,45,46,2.0
+TOP_SPRAY/1shower_fall_right_p02,TOP_SPRAY,51,50,50,0.0,51,50,50,0.0

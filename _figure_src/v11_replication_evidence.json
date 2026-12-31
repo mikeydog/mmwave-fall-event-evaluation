@@ -1,0 +1,1917 @@
+{
+  "schema": "bathroom-radar-replication-evidence-2",
+  "run_relative_path": "04_Experiments/bathroom_fall_replication_v1/run_20261228_03",
+  "evidence_role": "exploratory independent-data replication by the user; assistant only archived and checked frozen outputs",
+  "dataset": {
+    "title": "An FMCW radar dataset of bathroom activities and falls across shower conditions",
+    "doi": "10.5281/zenodo.23087458",
+    "license": "CC BY 4.0",
+    "creators": [
+      "Yixuan Chen",
+      "Xiaozhe Li",
+      "Xiaohong Huang",
+      "Zhenmiao Deng"
+    ],
+    "publication_date": "2026-10-01",
+    "url": "https://doi.org/10.5281/zenodo.23087458"
+  },
+  "run_summary": {
+    "status": "complete",
+    "protocol_id": "bathroom-fall-replication-v1",
+    "rule_selection_status": "formal_rule_selected",
+    "primary_rule": {
+      "threshold": 0.2,
+      "smoothing": 5,
+      "min_run": 3
+    },
+    "primary_rule_origin": "formal_validation_within_budget",
+    "formal_rule": {
+      "threshold": 0.2,
+      "smoothing": 5,
+      "min_run": 3
+    },
+    "P01_train_rows": 22810,
+    "P01_train_positive_rows": 1356,
+    "P01_train_records": 24,
+    "P01_validation_records": 15,
+    "P02_records": 33,
+    "P02_score_count": 21117,
+    "P02_exposure_hours_decision_time": 1.173166666666667,
+    "P02_timing": {
+      "primary_all_annotated_p02": {
+        "N": 301,
+        "H_0.5s": 205,
+        "H_1s": 207,
+        "recall_0.5s_percent": 68.10631229235881,
+        "recall_1s_percent": 68.77076411960132,
+        "delta_pp_1s_minus_0.5s": 0.6644518272425249,
+        "newly_timely_at_1s": 2,
+        "onset_before_first_ready_events": 10,
+        "deadline_1s_after_record_coverage_events": 0
+      },
+      "sensitivity_fully_monitorable": {
+        "N": 291,
+        "H_0.5s": 205,
+        "H_1s": 207,
+        "recall_0.5s_percent": 70.44673539518901,
+        "recall_1s_percent": 71.1340206185567,
+        "delta_pp_1s_minus_0.5s": 0.6872852233676976,
+        "newly_timely_at_1s": 2,
+        "onset_before_first_ready_events": 0,
+        "deadline_1s_after_record_coverage_events": 0
+      },
+      "definitions": {
+        "primary_all_annotated_p02": "all annotated falls in included P02 records; startup events retained and counted according to observed first-ready times",
+        "fully_monitorable": "onset >= first score time (2.0 s) and end+1.0 <= end of last decision coverage; the same subset is used for both deadlines",
+        "timely": "any first alarm output-ready time within closed [onset, end+delta]"
+      }
+    },
+    "P02_attribution": {
+      "evidence_operation": "fixed P02 generated alarm episodes; only counterfactual attribution definitions change; no score/threshold/alarm regeneration",
+      "rule": {
+        "threshold": 0.2,
+        "smoothing": 5,
+        "min_run": 3
+      },
+      "N_alarm_episodes": 232,
+      "T_hours_decision_time": 1.173166666666667,
+      "all_episodes": 232,
+      "event_associated": 214,
+      "non_event_all": 18,
+      "confirmed_false_alarm": 14,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 4,
+      "non_event_overlapping_getup_recovery": 0,
+      "non_event_rate_per_hour": 15.34308850689018,
+      "confirmed_false_alarm_rate_per_hour": 11.933513283136806,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 3.4095752237533734,
+      "getup_only_sensitivity": {
+        "recovery_count_if_getup_only_is_recovery": 0,
+        "rate_per_hour": 0.0,
+        "note": "Counts non-event episodes overlapping the get-up-only post-fall recovery set; primary category counts still use lying+get-up priority. This is not a separately reclassified confirmed-FAR denominator."
+      },
+      "rate_difference_all_minus_confirmed_per_hour": 3.4095752237533734,
+      "rate_difference_explained_by_recovery_plus_indeterminate_per_hour": 3.4095752237533734
+    },
+    "negative_controls": [
+      {
+        "control_role": "negative_p03",
+        "records": 6,
+        "alarm_episodes": 106,
+        "exposure_hours_decision_time": 0.2437777777777778,
+        "alarm_episodes_per_hour": 434.8222424794895
+      },
+      {
+        "control_role": "negative_empty",
+        "records": 5,
+        "alarm_episodes": 0,
+        "exposure_hours_decision_time": 0.08055555555555556,
+        "alarm_episodes_per_hour": 0.0
+      }
+    ],
+    "interpretation_boundary": [
+      "new RD representation; not a transfer test of the original 211-dimensional point-cloud model",
+      "only one participant (P02) provides held-out fall events; not population/device external validation",
+      "all outputs are continuous-alarm evaluation on simulated/protocolized bathroom activities"
+    ],
+    "finished_utc": "2026-12-28T05:53:54.511284+00:00"
+  },
+  "protocol": {
+    "protocol_id": "bathroom-fall-replication-v1",
+    "frozen_date": "2026-12-27",
+    "dataset_doi": "10.5281/zenodo.23087458",
+    "license_note": "Dataset CC BY 4.0; derived manifest provided by the user.",
+    "sampling_hz": 20,
+    "first_score_zero_based_frame": 40,
+    "first_score_time_s": 2.0,
+    "score_step_frames": 4,
+    "score_step_s": 0.2,
+    "score_exposure_s_per_score": 0.2,
+    "feature": {
+      "representation": "RD_magnitude_only",
+      "transform": "ln(1 + abs(RD))",
+      "spatial_pool": "np.array_split range51 into6, Doppler128 into8; arithmetic mean",
+      "causal_window_zero_based": "end-39..end inclusive",
+      "temporal_statistics": [
+        "mean",
+        "population_std_ddof0"
+      ],
+      "dimension": 96,
+      "uses_future_frames": false,
+      "uses_label_centered_windows": false
+    },
+    "classifier": {
+      "type": "HistGradientBoostingClassifier",
+      "learning_rate": 0.06,
+      "max_iter": 250,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "training_target": "1 iff score_time in [fall_onset, fall_end); record-local; no test targets.",
+    "qc": {
+      "excluded_whole_record": "TOP_SPRAY/0shower_fall_front_p01_run01",
+      "reason": "radar ends at 53.95 s but reference labels run to 187.23833 s; 26 starts beyond radar coverage"
+    },
+    "rule_search": {
+      "thresholds": [
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "smoothing_scores": [
+        1,
+        3,
+        5
+      ],
+      "min_run_scores": [
+        1,
+        2,
+        3
+      ],
+      "n_candidates": 162,
+      "validation_budget_non_event_per_hour": 2.0,
+      "eligibility": "validation event hits >= 1 and validation non-event rate <= 2/h",
+      "selection_lexicographic": [
+        "max validation event hits (coverage intersects onset..end+1)",
+        "max validation timely hits at delta=1",
+        "min validation non-event episode count",
+        "max threshold",
+        "max smoothing",
+        "max min_run"
+      ],
+      "if_no_feasible_rule": "Do not silently tune on test. Report formal infeasibility; use the separately training-only frozen diagnostic fallback, clearly labeled exploratory.",
+      "diagnostic_fallback": "Same lexicographic criterion on TRAIN ONLY, first within its 2/h budget if any event hit exists; otherwise unrestricted by rate. Never reads P02 labels."
+    },
+    "alarm_decoder": {
+      "smoothed_score": "mean of current and previous smoothing-1 scores within the same record; undefined before full window",
+      "qualifying": "finite smoothed score >= threshold",
+      "run": "maximal consecutive qualifying score indices with no break",
+      "ready_time": "time of the min_run-th score in a qualifying run",
+      "coverage": "[ready_time, last qualifying score time + 0.2 s], closed",
+      "alignment_matches_official_frames_1_based": "score frame f=i+1 uses MATLAB frames f-39..f; first score at f41,t2.0s"
+    },
+    "primary_timing": {
+      "event_set": "all falls in included P02 records, same N for both deadlines; startup events retained",
+      "criterion": "first alarm ready time within closed [fall onset, fall end + delta]",
+      "delta_main_s": 1.0,
+      "delta_short_prespecified_s": 0.5,
+      "sensitivity_subset": "fully monitorable: onset >= first score time and end + delta_main <= last decision coverage",
+      "difference_pp": "100 * (H(1.0) - H(0.5)) / N",
+      "constraint": "A wider interval cannot have fewer timely hits; direction is not evidence of validation."
+    },
+    "primary_attribution": {
+      "fixed": "P02 alarm episodes from the frozen rule, their ready times, and P02 decision-time exposure T",
+      "event_association": "first match any episode coverage intersect [fall onset, fall end + 1.0]",
+      "non_event_order": [
+        "recovery-associated: unmatched episode coverage intersects lying or get-up interval following a fall and before next fall/standing boundary",
+        "annotation-indeterminate: otherwise, episode coverage is not wholly inside the union of annotated intervals",
+        "confirmed false alarm: otherwise"
+      ],
+      "recovery_sensitivity": "repeat recovery association using Fall down and get up only; lying remains non-event",
+      "rates": "episode count / T_hours; confirmed is a component, not a substitute for all non-event alarms"
+    },
+    "secondary_diagnostics": {
+      "negative_controls": "P03 crouch and annotated empty room: separate alarm counts/exposure/rate, not pooled into P02 denominators",
+      "unsupervised_records": "six records without temporal labels are excluded from supervised evaluation and confirmed-FAR denominators",
+      "not_in_v1": [
+        "monitoring-scope sensitivity (optional; needs adequate annotation support and separate decoding)",
+        "RF ranking replication",
+        "missing-frame intervention",
+        "environment adaptation",
+        "TCN comparison"
+      ]
+    }
+  },
+  "selected_rule": {
+    "threshold": 0.2,
+    "smoothing": 5,
+    "min_run": 3,
+    "validation_budget_eligible": true,
+    "val_N_events": 80,
+    "val_exposure_hours": 0.4176111111,
+    "val_total_alarm_episodes": 2,
+    "val_event_associated_episodes": 2,
+    "val_non_event_episodes": 0,
+    "val_event_hits_association_main": 2,
+    "val_event_recall_association_main": 0.025,
+    "val_timely_hits_main": 2,
+    "val_timely_recall_main": 0.025,
+    "val_non_event_rate_per_hour": 0.0,
+    "train_budget_eligible_for_fallback": true,
+    "train_N_events": 334,
+    "train_exposure_hours": 1.2672222222,
+    "train_total_alarm_episodes": 334,
+    "train_event_associated_episodes": 334,
+    "train_non_event_episodes": 0,
+    "train_event_hits_association_main": 334,
+    "train_event_recall_association_main": 1.0,
+    "train_timely_hits_main": 334,
+    "train_timely_recall_main": 1.0,
+    "train_non_event_rate_per_hour": 0.0,
+    "selected_formal": true,
+    "selected_fallback_train_only": false
+  },
+  "rule_evidence": {
+    "candidate_count": 162,
+    "validation_eligible_count": 7,
+    "rule_selection_status": "formal_rule_selected",
+    "primary_rule": {
+      "threshold": 0.2,
+      "smoothing": 5,
+      "min_run": 3
+    },
+    "primary_rule_origin": "formal_validation_within_budget",
+    "formal_rule": {
+      "threshold": 0.2,
+      "smoothing": 5,
+      "min_run": 3
+    },
+    "formal_validation_metrics": {
+      "val_N_events": 80,
+      "val_exposure_hours": 0.41761111111111116,
+      "val_event_hits_association_main": 2,
+      "val_timely_hits_main": 2,
+      "val_non_event_episodes": 0,
+      "val_non_event_rate_per_hour": 0.0
+    },
+    "training_only_diagnostic_fallback": {
+      "threshold": 0.95,
+      "smoothing": 1,
+      "min_run": 2
+    },
+    "fallback_uses_training_budget": true,
+    "selection_axis": "event hits first, then timely hits, then fewer non-event episodes, then higher threshold/smooth/min_run",
+    "test_labels_used": false
+  },
+  "scoring_completion": {
+    "records": 33,
+    "scores": 21117,
+    "exposure_hours_decision_time": 1.173166666666667,
+    "alarm_episodes": 232,
+    "label_csv_opened": false
+  },
+  "timing": {
+    "primary_all_annotated_p02": {
+      "N": 301,
+      "H_0.5s": 205,
+      "H_1s": 207,
+      "recall_0.5s_percent": 68.10631229235881,
+      "recall_1s_percent": 68.77076411960132,
+      "delta_pp_1s_minus_0.5s": 0.6644518272425249,
+      "newly_timely_at_1s": 2,
+      "onset_before_first_ready_events": 10,
+      "deadline_1s_after_record_coverage_events": 0
+    },
+    "sensitivity_fully_monitorable": {
+      "N": 291,
+      "H_0.5s": 205,
+      "H_1s": 207,
+      "recall_0.5s_percent": 70.44673539518901,
+      "recall_1s_percent": 71.1340206185567,
+      "delta_pp_1s_minus_0.5s": 0.6872852233676976,
+      "newly_timely_at_1s": 2,
+      "onset_before_first_ready_events": 0,
+      "deadline_1s_after_record_coverage_events": 0
+    },
+    "definitions": {
+      "primary_all_annotated_p02": "all annotated falls in included P02 records; startup events retained and counted according to observed first-ready times",
+      "fully_monitorable": "onset >= first score time (2.0 s) and end+1.0 <= end of last decision coverage; the same subset is used for both deadlines",
+      "timely": "any first alarm output-ready time within closed [onset, end+delta]"
+    }
+  },
+  "attribution": {
+    "evidence_operation": "fixed P02 generated alarm episodes; only counterfactual attribution definitions change; no score/threshold/alarm regeneration",
+    "rule": {
+      "threshold": 0.2,
+      "smoothing": 5,
+      "min_run": 3
+    },
+    "N_alarm_episodes": 232,
+    "T_hours_decision_time": 1.173166666666667,
+    "all_episodes": 232,
+    "event_associated": 214,
+    "non_event_all": 18,
+    "confirmed_false_alarm": 14,
+    "recovery_associated_primary": 0,
+    "annotation_indeterminate": 4,
+    "non_event_overlapping_getup_recovery": 0,
+    "non_event_rate_per_hour": 15.34308850689018,
+    "confirmed_false_alarm_rate_per_hour": 11.933513283136806,
+    "recovery_associated_rate_per_hour": 0.0,
+    "annotation_indeterminate_rate_per_hour": 3.4095752237533734,
+    "getup_only_sensitivity": {
+      "recovery_count_if_getup_only_is_recovery": 0,
+      "rate_per_hour": 0.0,
+      "note": "Counts non-event episodes overlapping the get-up-only post-fall recovery set; primary category counts still use lying+get-up priority. This is not a separately reclassified confirmed-FAR denominator."
+    },
+    "rate_difference_all_minus_confirmed_per_hour": 3.4095752237533734,
+    "rate_difference_explained_by_recovery_plus_indeterminate_per_hour": 3.4095752237533734,
+    "boundary": "Recovery is an offline post-fall annotation attribution, not a clinical recovery estimate; non-event alarms are not all human-verified errors."
+  },
+  "strata": {
+    "TOP_SPRAY": {
+      "records": 18,
+      "fall_records": 7,
+      "events": 221,
+      "H_0.5s": 202,
+      "H_1s": 204,
+      "recall_0.5s_percent": 91.4027149321267,
+      "recall_1s_percent": 92.3076923076923,
+      "delta_pp": 0.9049773755656109,
+      "fully_monitorable_N": 216,
+      "fully_monitorable_H_0.5s": 202,
+      "fully_monitorable_H_1s": 204,
+      "exposure_hours": 0.8143888888999999,
+      "all_episodes": 229,
+      "event_associated": 211,
+      "non_event_all": 18,
+      "confirmed_false_alarm": 14,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 4
+    },
+    "SIDE_SPRAY": {
+      "records": 15,
+      "fall_records": 5,
+      "events": 80,
+      "H_0.5s": 3,
+      "H_1s": 3,
+      "recall_0.5s_percent": 3.75,
+      "recall_1s_percent": 3.75,
+      "delta_pp": 0.0,
+      "fully_monitorable_N": 75,
+      "fully_monitorable_H_0.5s": 3,
+      "fully_monitorable_H_1s": 3,
+      "exposure_hours": 0.3587777777,
+      "all_episodes": 3,
+      "event_associated": 3,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0
+    }
+  },
+  "exposure": [
+    {
+      "role": "train",
+      "records": 24,
+      "radar_frames": 92165,
+      "decision_scores": 22810,
+      "exposure_hours_decision_time": 1.2672222222,
+      "falls_included": 334,
+      "falls_excluded_qc": 0,
+      "startup_events": 1
+    },
+    {
+      "role": "validation",
+      "records": 15,
+      "radar_frames": 30645,
+      "decision_scores": 7517,
+      "exposure_hours_decision_time": 0.4176111111,
+      "falls_included": 80,
+      "falls_excluded_qc": 0,
+      "startup_events": 4
+    },
+    {
+      "role": "test_p02",
+      "records": 33,
+      "radar_frames": 85734,
+      "decision_scores": 21117,
+      "exposure_hours_decision_time": 1.1731666667,
+      "falls_included": 301,
+      "falls_excluded_qc": 0,
+      "startup_events": 10
+    },
+    {
+      "role": "negative_p03",
+      "records": 6,
+      "radar_frames": 17786,
+      "decision_scores": 4388,
+      "exposure_hours_decision_time": 0.2437777778,
+      "falls_included": 0,
+      "falls_excluded_qc": 0,
+      "startup_events": 0
+    },
+    {
+      "role": "negative_empty",
+      "records": 5,
+      "radar_frames": 6000,
+      "decision_scores": 1450,
+      "exposure_hours_decision_time": 0.0805555556,
+      "falls_included": 0,
+      "falls_excluded_qc": 0,
+      "startup_events": 0
+    },
+    {
+      "role": "excluded_unlabeled",
+      "records": 6,
+      "radar_frames": 16124,
+      "decision_scores": 3971,
+      "exposure_hours_decision_time": 0.2206111111,
+      "falls_included": 0,
+      "falls_excluded_qc": 0,
+      "startup_events": 0
+    },
+    {
+      "role": "excluded_qc",
+      "records": 1,
+      "radar_frames": 1079,
+      "decision_scores": 260,
+      "exposure_hours_decision_time": 0.0144444444,
+      "falls_included": 0,
+      "falls_excluded_qc": 35,
+      "startup_events": 0
+    }
+  ],
+  "negative_controls": [
+    {
+      "control_role": "negative_p03",
+      "records": 6,
+      "alarm_episodes": 106,
+      "exposure_hours_decision_time": 0.2437777778,
+      "alarm_episodes_per_hour": 434.8222424795
+    },
+    {
+      "control_role": "negative_empty",
+      "records": 5,
+      "alarm_episodes": 0,
+      "exposure_hours_decision_time": 0.0805555556,
+      "alarm_episodes_per_hour": 0.0
+    }
+  ],
+  "negative_by_record": [
+    {
+      "control_role": "negative_p03",
+      "record": "TOP_SPRAY/0shower_crouch_front_p03",
+      "alarm_episodes": 15,
+      "exposure_hours_decision_time": 0.0525555556,
+      "alarm_episodes_per_hour": 285.4122621564
+    },
+    {
+      "control_role": "negative_p03",
+      "record": "TOP_SPRAY/0shower_crouch_left_p03",
+      "alarm_episodes": 10,
+      "exposure_hours_decision_time": 0.0302777778,
+      "alarm_episodes_per_hour": 330.2752293578
+    },
+    {
+      "control_role": "negative_p03",
+      "record": "TOP_SPRAY/0shower_crouch_right_p03",
+      "alarm_episodes": 23,
+      "exposure_hours_decision_time": 0.0348888889,
+      "alarm_episodes_per_hour": 659.2356687898
+    },
+    {
+      "control_role": "negative_p03",
+      "record": "TOP_SPRAY/1shower_crouch_front_p03",
+      "alarm_episodes": 16,
+      "exposure_hours_decision_time": 0.0382222222,
+      "alarm_episodes_per_hour": 418.6046511628
+    },
+    {
+      "control_role": "negative_p03",
+      "record": "TOP_SPRAY/1shower_crouch_left_p03",
+      "alarm_episodes": 2,
+      "exposure_hours_decision_time": 0.0420555556,
+      "alarm_episodes_per_hour": 47.5561426684
+    },
+    {
+      "control_role": "negative_p03",
+      "record": "TOP_SPRAY/1shower_crouch_right_p03",
+      "alarm_episodes": 40,
+      "exposure_hours_decision_time": 0.0457777778,
+      "alarm_episodes_per_hour": 873.786407767
+    },
+    {
+      "control_role": "negative_empty",
+      "record": "SIDE_SPRAY/1shower_mode_a_no_person",
+      "alarm_episodes": 0,
+      "exposure_hours_decision_time": 0.0272222222,
+      "alarm_episodes_per_hour": 0.0
+    },
+    {
+      "control_role": "negative_empty",
+      "record": "SIDE_SPRAY/1shower_mode_b_noperson",
+      "alarm_episodes": 0,
+      "exposure_hours_decision_time": 0.0133333333,
+      "alarm_episodes_per_hour": 0.0
+    },
+    {
+      "control_role": "negative_empty",
+      "record": "SIDE_SPRAY/1shower_mode_c_noperson",
+      "alarm_episodes": 0,
+      "exposure_hours_decision_time": 0.0133333333,
+      "alarm_episodes_per_hour": 0.0
+    },
+    {
+      "control_role": "negative_empty",
+      "record": "SIDE_SPRAY/1shower_mode_d_noperson",
+      "alarm_episodes": 0,
+      "exposure_hours_decision_time": 0.0133333333,
+      "alarm_episodes_per_hour": 0.0
+    },
+    {
+      "control_role": "negative_empty",
+      "record": "SIDE_SPRAY/1shower_mode_e_noperson",
+      "alarm_episodes": 0,
+      "exposure_hours_decision_time": 0.0133333333,
+      "alarm_episodes_per_hour": 0.0
+    }
+  ],
+  "timing_by_record": [
+    {
+      "record": "SIDE_SPRAY/1shower_mode_a_fall_p02",
+      "collection": "SIDE_SPRAY",
+      "primary_N": 17,
+      "primary_H_0.5s": 0,
+      "primary_H_1s": 0,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 16,
+      "fully_monitorable_H_0.5s": 0,
+      "fully_monitorable_H_1s": 0,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_b_fall_p02",
+      "collection": "SIDE_SPRAY",
+      "primary_N": 16,
+      "primary_H_0.5s": 1,
+      "primary_H_1s": 1,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 15,
+      "fully_monitorable_H_0.5s": 1,
+      "fully_monitorable_H_1s": 1,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_c_fall_p02",
+      "collection": "SIDE_SPRAY",
+      "primary_N": 16,
+      "primary_H_0.5s": 2,
+      "primary_H_1s": 2,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 15,
+      "fully_monitorable_H_0.5s": 2,
+      "fully_monitorable_H_1s": 2,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_d_fall_p02",
+      "collection": "SIDE_SPRAY",
+      "primary_N": 15,
+      "primary_H_0.5s": 0,
+      "primary_H_1s": 0,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 14,
+      "fully_monitorable_H_0.5s": 0,
+      "fully_monitorable_H_1s": 0,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_e_fall_p02",
+      "collection": "SIDE_SPRAY",
+      "primary_N": 16,
+      "primary_H_0.5s": 0,
+      "primary_H_1s": 0,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 15,
+      "fully_monitorable_H_0.5s": 0,
+      "fully_monitorable_H_1s": 0,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_front_p02",
+      "collection": "TOP_SPRAY",
+      "primary_N": 18,
+      "primary_H_0.5s": 17,
+      "primary_H_1s": 17,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 17,
+      "fully_monitorable_H_0.5s": 17,
+      "fully_monitorable_H_1s": 17,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_left_p02_run01",
+      "collection": "TOP_SPRAY",
+      "primary_N": 31,
+      "primary_H_0.5s": 27,
+      "primary_H_1s": 27,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 31,
+      "fully_monitorable_H_0.5s": 27,
+      "fully_monitorable_H_1s": 27,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_left_p02_run02",
+      "collection": "TOP_SPRAY",
+      "primary_N": 20,
+      "primary_H_0.5s": 18,
+      "primary_H_1s": 18,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 19,
+      "fully_monitorable_H_0.5s": 18,
+      "fully_monitorable_H_1s": 18,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_right_p02_run01",
+      "collection": "TOP_SPRAY",
+      "primary_N": 30,
+      "primary_H_0.5s": 29,
+      "primary_H_1s": 29,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 29,
+      "fully_monitorable_H_0.5s": 29,
+      "fully_monitorable_H_1s": 29,
+      "fully_monitorable_delta_pp": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_right_p02_run02",
+      "collection": "TOP_SPRAY",
+      "primary_N": 20,
+      "primary_H_0.5s": 16,
+      "primary_H_1s": 17,
+      "primary_delta_pp": 5.0,
+      "fully_monitorable_N": 19,
+      "fully_monitorable_H_0.5s": 16,
+      "fully_monitorable_H_1s": 17,
+      "fully_monitorable_delta_pp": 5.2631578947
+    },
+    {
+      "record": "TOP_SPRAY/1shower_fall_left_p02",
+      "collection": "TOP_SPRAY",
+      "primary_N": 51,
+      "primary_H_0.5s": 45,
+      "primary_H_1s": 46,
+      "primary_delta_pp": 1.9607843137,
+      "fully_monitorable_N": 50,
+      "fully_monitorable_H_0.5s": 45,
+      "fully_monitorable_H_1s": 46,
+      "fully_monitorable_delta_pp": 2.0
+    },
+    {
+      "record": "TOP_SPRAY/1shower_fall_right_p02",
+      "collection": "TOP_SPRAY",
+      "primary_N": 51,
+      "primary_H_0.5s": 50,
+      "primary_H_1s": 50,
+      "primary_delta_pp": 0.0,
+      "fully_monitorable_N": 51,
+      "fully_monitorable_H_0.5s": 50,
+      "fully_monitorable_H_1s": 50,
+      "fully_monitorable_delta_pp": 0.0
+    }
+  ],
+  "attribution_by_record": [
+    {
+      "record": "SIDE_SPRAY/1shower_mode_a_bend-crouch_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0406111111,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_a_fall_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0240555556,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_a_sit_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0162222222,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_b_bend-crouch_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0296111111,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_b_fall_p02",
+      "all_episodes": 1,
+      "event_associated": 1,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0213888889,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_b_sit_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0166111111,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_c_bend-crouch_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0295555556,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_c_fall_p02",
+      "all_episodes": 2,
+      "event_associated": 2,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0285,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_c_sit_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0137222222,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_d_bend-crouch_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0302222222,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_d_fall_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0234444444,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_d_sit_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0155,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_e_bend-crouch_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.03,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_e_fall_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0239444444,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "SIDE_SPRAY/1shower_mode_e_sit_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0153888889,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_bend_front_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0282777778,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_bend_right_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0296666667,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_front_p02",
+      "all_episodes": 18,
+      "event_associated": 17,
+      "non_event_all": 1,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 1,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0283888889,
+      "non_event_rate_per_hour": 35.2250489237,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 35.2250489237
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_left_p02_run01",
+      "all_episodes": 31,
+      "event_associated": 31,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0574444444,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_left_p02_run02",
+      "all_episodes": 20,
+      "event_associated": 19,
+      "non_event_all": 1,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 1,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0382222222,
+      "non_event_rate_per_hour": 26.1627906977,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 26.1627906977
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_right_p02_run01",
+      "all_episodes": 29,
+      "event_associated": 29,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0475,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_fall_right_p02_run02",
+      "all_episodes": 17,
+      "event_associated": 17,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0329444444,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_sit_front_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0618888889,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_sit_left_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0595555556,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/0shower_sit_right_p02",
+      "all_episodes": 2,
+      "event_associated": 0,
+      "non_event_all": 2,
+      "confirmed_false_alarm": 2,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0402777778,
+      "non_event_rate_per_hour": 49.6551724138,
+      "confirmed_false_alarm_rate_per_hour": 49.6551724138,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/1shower_bend_front_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0282222222,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/1shower_bend_left_p02",
+      "all_episodes": 1,
+      "event_associated": 0,
+      "non_event_all": 1,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 1,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0251111111,
+      "non_event_rate_per_hour": 39.8230088496,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 39.8230088496
+    },
+    {
+      "record": "TOP_SPRAY/1shower_bend_right_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0330555556,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/1shower_fall_left_p02",
+      "all_episodes": 49,
+      "event_associated": 48,
+      "non_event_all": 1,
+      "confirmed_false_alarm": 1,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0655555556,
+      "non_event_rate_per_hour": 15.2542372881,
+      "confirmed_false_alarm_rate_per_hour": 15.2542372881,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/1shower_fall_right_p02",
+      "all_episodes": 52,
+      "event_associated": 50,
+      "non_event_all": 2,
+      "confirmed_false_alarm": 1,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 1,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0723333333,
+      "non_event_rate_per_hour": 27.6497695853,
+      "confirmed_false_alarm_rate_per_hour": 13.8248847926,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 13.8248847926
+    },
+    {
+      "record": "TOP_SPRAY/1shower_sit_front_p02",
+      "all_episodes": 0,
+      "event_associated": 0,
+      "non_event_all": 0,
+      "confirmed_false_alarm": 0,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0589444444,
+      "non_event_rate_per_hour": 0.0,
+      "confirmed_false_alarm_rate_per_hour": 0.0,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/1shower_sit_left_p02",
+      "all_episodes": 3,
+      "event_associated": 0,
+      "non_event_all": 3,
+      "confirmed_false_alarm": 3,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0502222222,
+      "non_event_rate_per_hour": 59.7345132743,
+      "confirmed_false_alarm_rate_per_hour": 59.7345132743,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    },
+    {
+      "record": "TOP_SPRAY/1shower_sit_right_p02",
+      "all_episodes": 7,
+      "event_associated": 0,
+      "non_event_all": 7,
+      "confirmed_false_alarm": 7,
+      "recovery_associated_primary": 0,
+      "annotation_indeterminate": 0,
+      "non_event_overlapping_getup_recovery": 0,
+      "exposure_hours": 0.0567777778,
+      "non_event_rate_per_hour": 123.2876712329,
+      "confirmed_false_alarm_rate_per_hour": 123.2876712329,
+      "recovery_associated_rate_per_hour": 0.0,
+      "annotation_indeterminate_rate_per_hour": 0.0
+    }
+  ],
+  "audit": {
+    "audit_only": true,
+    "no_radar_matrices_read": true,
+    "n_records_source": 90,
+    "n_falls_source": 750,
+    "n_roles": {
+      "test_p02": 33,
+      "train": 24,
+      "validation": 15,
+      "negative_p03": 6,
+      "excluded_unlabeled": 6,
+      "negative_empty": 5,
+      "excluded_qc": 1
+    },
+    "role_summary": [
+      {
+        "role": "train",
+        "records": 24,
+        "radar_frames": 92165,
+        "decision_scores": 22810,
+        "exposure_hours_decision_time": 1.2672222222222222,
+        "falls_included": 334,
+        "falls_excluded_qc": 0,
+        "startup_events": 1
+      },
+      {
+        "role": "validation",
+        "records": 15,
+        "radar_frames": 30645,
+        "decision_scores": 7517,
+        "exposure_hours_decision_time": 0.41761111111111116,
+        "falls_included": 80,
+        "falls_excluded_qc": 0,
+        "startup_events": 4
+      },
+      {
+        "role": "test_p02",
+        "records": 33,
+        "radar_frames": 85734,
+        "decision_scores": 21117,
+        "exposure_hours_decision_time": 1.1731666666666667,
+        "falls_included": 301,
+        "falls_excluded_qc": 0,
+        "startup_events": 10
+      },
+      {
+        "role": "negative_p03",
+        "records": 6,
+        "radar_frames": 17786,
+        "decision_scores": 4388,
+        "exposure_hours_decision_time": 0.2437777777777778,
+        "falls_included": 0,
+        "falls_excluded_qc": 0,
+        "startup_events": 0
+      },
+      {
+        "role": "negative_empty",
+        "records": 5,
+        "radar_frames": 6000,
+        "decision_scores": 1450,
+        "exposure_hours_decision_time": 0.08055555555555556,
+        "falls_included": 0,
+        "falls_excluded_qc": 0,
+        "startup_events": 0
+      },
+      {
+        "role": "excluded_unlabeled",
+        "records": 6,
+        "radar_frames": 16124,
+        "decision_scores": 3971,
+        "exposure_hours_decision_time": 0.22061111111111112,
+        "falls_included": 0,
+        "falls_excluded_qc": 0,
+        "startup_events": 0
+      },
+      {
+        "role": "excluded_qc",
+        "records": 1,
+        "radar_frames": 1079,
+        "decision_scores": 260,
+        "exposure_hours_decision_time": 0.014444444444444444,
+        "falls_included": 0,
+        "falls_excluded_qc": 35,
+        "startup_events": 0
+      }
+    ],
+    "p02_fully_monitorable_sensitivity_N": 291,
+    "p02_all_annotated_N": 301,
+    "p02_startup_events": 10,
+    "p02_deadline_after_record_events": 0,
+    "qc_excluded_record": {
+      "record": "TOP_SPRAY/0shower_fall_front_p01_run01",
+      "radar_frames": 1079,
+      "radar_nominal_s": 53.95,
+      "latest_label_end_s": 187.23833,
+      "falls_entire_record_excluded": 35,
+      "of_which_start_beyond_radar": 26,
+      "disposition": "exclude whole record; do not count as model misses; no time-axis compression"
+    },
+    "exposure_note": "Decision-time T counts every produced score after warm-up at 0.2 s. It is not raw recording duration or a label-dependent continuously valid window.",
+    "warning_counts": {
+      "source_rows_with_review_note": 46,
+      "source_warnings_are_review_flags_not_automatic_exclusions": true
+    }
+  },
+  "model_environment": {
+    "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "h5py": "3.16.0",
+    "hgb_params": {
+      "learning_rate": 0.06,
+      "max_iter": 250,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "class_weight": "balanced",
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "train_rows": 22810,
+    "train_positive_rows": 1356,
+    "train_records": 24,
+    "validation_records": 15,
+    "test_records": 33,
+    "raw_score_range_train": [
+      1.4343861635211008e-05,
+      0.9999041716531248
+    ]
+  },
+  "source_files": [
+    {
+      "path": "run_summary.json",
+      "bytes": 3903,
+      "sha256": "6f783cc999dda68357bc4c7e373a5dca5f71383fd8789c2df32d28d6668d6482"
+    },
+    {
+      "path": "protocol_v1_used.json",
+      "bytes": 4995,
+      "sha256": "6629cc9010ab62ec5959cf7246ad200e6f5c04f5596162c9015257380a1c5970"
+    },
+    {
+      "path": "selected_rule_frozen_before_test_labels.json",
+      "bytes": 897,
+      "sha256": "c2979a85125eb11ec4dce8b0493488657b4e3165b5be7da8aa8e2f33d79f3e82"
+    },
+    {
+      "path": "p02_scoring_complete_before_labels.json",
+      "bytes": 145,
+      "sha256": "ec9e5ca4a41fdc4074dc8c42f4557a9088fd81188fbbecac459f4f1ec2efe4d5"
+    },
+    {
+      "path": "p02_timing_summary.json",
+      "bytes": 1119,
+      "sha256": "2a3a39dda025c2f4840dd764547bf58735897014f6b42b440b43d3a27389a489"
+    },
+    {
+      "path": "p02_timing_by_record.csv",
+      "bytes": 1045,
+      "sha256": "907dc4a2e702f46905b56293f7e24ecc346ef91633b9d52c974cb79d37fe1dae"
+    },
+    {
+      "path": "p02_attribution_summary.json",
+      "bytes": 1386,
+      "sha256": "fb9ae784016f79de934103fa37faf992185b8a591b41b80e24dffeb8355424ea"
+    },
+    {
+      "path": "p02_attribution_by_record.csv",
+      "bytes": 3355,
+      "sha256": "912ee595dd61ac0e7780dae1f7d4da339f6c8dd9dc19b5e9f216b4ad779fc6f1"
+    },
+    {
+      "path": "p02_alarm_episodes_attributed.csv",
+      "bytes": 24979,
+      "sha256": "0e0f3fe07ef3bbf81b31f2cebf89fe2aa228c4f99cb9854e6733229976967002"
+    },
+    {
+      "path": "validation_candidates.csv",
+      "bytes": 24764,
+      "sha256": "14301e783ba4c7e188155504a273cb66d02fc311409af0520b1388525aba88d1"
+    },
+    {
+      "path": "role_exposure_summary.csv",
+      "bytes": 487,
+      "sha256": "61b48713d3d4477de78e395880a4f1997ecf8a5857ef9a539f6420c06a54d69d"
+    },
+    {
+      "path": "negative_control_summary.csv",
+      "bytes": 191,
+      "sha256": "0fd548607dc00db02fb4294d53406c3fdf60a5a452df050caa78776efcfb0fb7"
+    },
+    {
+      "path": "negative_control_by_record.csv",
+      "bytes": 1012,
+      "sha256": "cc4ed2b76987395b0a76a1cb974c41f9b74671a8f01455b12b1c9e7897470ef0"
+    },
+    {
+      "path": "annotation_audit_summary.json",
+      "bytes": 2976,
+      "sha256": "ae085ffcc7c794f2929a45d6efe55b2c4fccd63d424886ba0a7db01ada9a790d"
+    },
+    {
+      "path": "model_environment.json",
+      "bytes": 653,
+      "sha256": "cb3d135dc7d29b9333d0c85e0ad28a6e1cea15751755d5e934ce63da788d4b89"
+    },
+    {
+      "path": "run_config.json",
+      "bytes": 777,
+      "sha256": "5b2c1af964c5a6934f259d1c9d4ae4858520d09740717a04862b50a80ac3c7fc"
+    },
+    {
+      "path": "output_sha256_manifest.json",
+      "bytes": 12709,
+      "sha256": "10dc10c3b544bf32f36cea6adee507f710a7a9f9a944b1a9e31e15ecfd478152"
+    }
+  ],
+  "run_output_manifest": {
+    "entries": 103,
+    "sha256": "10dc10c3b544bf32f36cea6adee507f710a7a9f9a944b1a9e31e15ecfd478152"
+  },
+  "derived_measurement_analyses": {
+    "validation_resolution": {
+      "candidate_count": 162,
+      "validation_events": 80,
+      "validation_exposure_hours": 0.4176111111,
+      "validation_decision_scores": 7517,
+      "score_step_s": 0.2,
+      "budget_per_hour": 2.0,
+      "max_non_event_episodes_allowed": 0,
+      "one_episode_rate_per_hour": 2.3945723028440753,
+      "candidates_zero_non_event": 124,
+      "candidates_zero_alarm_episodes": 117,
+      "candidates_zero_non_event_with_any_event_hit": 7,
+      "candidates_positive_non_event": 38,
+      "positive_non_event_rate_min": 2.3945723028,
+      "positive_non_event_rate_max": 50.2860183584,
+      "budget_eligible_count": 7,
+      "eligible_timely_hit_distribution": {
+        "1": 5,
+        "2": 2
+      },
+      "selected": {
+        "threshold": 0.2,
+        "smoothing": 5,
+        "min_run": 3,
+        "timely_hits": 2,
+        "events": 80,
+        "non_event_episodes": 0
+      },
+      "interpretation_boundary": "Post-hoc arithmetic/measurement-resolution analysis of the frozen validation grid; it does not re-select a rule or estimate the optimal operating point. One non-event alarm is indivisible and already costs 2.3946/h at the observed validation exposure."
+    },
+    "actual_acquisition_conditions": {
+      "shower_off": {
+        "records_all_p02": 10,
+        "records_with_falls": 5,
+        "events": 119,
+        "H_0.5s": 107,
+        "H_1s": 108,
+        "recall_0.5s_percent": 89.91596638655462,
+        "recall_1s_percent": 90.75630252100841,
+        "exposure_hours": 0.42416666670000003,
+        "all_episodes": 117,
+        "event_associated": 113,
+        "non_event_all": 4,
+        "confirmed_false_alarm": 2,
+        "recovery_associated_primary": 0,
+        "annotation_indeterminate": 2,
+        "non_event_rate_per_hour": 9.43025540200941,
+        "confirmed_false_alarm_rate_per_hour": 4.715127701004705,
+        "annotation_indeterminate_rate_per_hour": 4.715127701004705,
+        "coverage_rule": "record-name metadata (TOP_SPRAY/0shower, TOP_SPRAY/1shower, SIDE_SPRAY/1shower_mode_*); descriptive, not randomized spray effect"
+      },
+      "top_spray_on": {
+        "records_all_p02": 8,
+        "records_with_falls": 2,
+        "events": 102,
+        "H_0.5s": 95,
+        "H_1s": 96,
+        "recall_0.5s_percent": 93.13725490196079,
+        "recall_1s_percent": 94.11764705882354,
+        "exposure_hours": 0.39022222219999997,
+        "all_episodes": 112,
+        "event_associated": 98,
+        "non_event_all": 14,
+        "confirmed_false_alarm": 12,
+        "recovery_associated_primary": 0,
+        "annotation_indeterminate": 2,
+        "non_event_rate_per_hour": 35.87699316833013,
+        "confirmed_false_alarm_rate_per_hour": 30.75170842999725,
+        "annotation_indeterminate_rate_per_hour": 5.1252847383328755,
+        "coverage_rule": "record-name metadata (TOP_SPRAY/0shower, TOP_SPRAY/1shower, SIDE_SPRAY/1shower_mode_*); descriptive, not randomized spray effect"
+      },
+      "side_spray_on": {
+        "records_all_p02": 15,
+        "records_with_falls": 5,
+        "events": 80,
+        "H_0.5s": 3,
+        "H_1s": 3,
+        "recall_0.5s_percent": 3.75,
+        "recall_1s_percent": 3.75,
+        "exposure_hours": 0.3587777777,
+        "all_episodes": 3,
+        "event_associated": 3,
+        "non_event_all": 0,
+        "confirmed_false_alarm": 0,
+        "recovery_associated_primary": 0,
+        "annotation_indeterminate": 0,
+        "non_event_rate_per_hour": 0.0,
+        "confirmed_false_alarm_rate_per_hour": 0.0,
+        "annotation_indeterminate_rate_per_hour": 0.0,
+        "coverage_rule": "record-name metadata (TOP_SPRAY/0shower, TOP_SPRAY/1shower, SIDE_SPRAY/1shower_mode_*); descriptive, not randomized spray effect"
+      }
+    },
+    "annotation_coverage_tolerance": {
+      "operational_definition": "Fixed event-associated and recovery labels. Among non-event episodes, a frozen annotation-indeterminate episode is counted as confirmed if every uncovered gap inside its active [ready_time, coverage_end] is <= tau. tau=0 retains the original strict numeric rule (1e-7 s); tau>0 is a post-hoc coverage sensitivity. No interval is extrapolated and no alarm, score, threshold, or rule is changed.",
+      "strict_numeric_tolerance_s": 1e-07,
+      "tau_rows": [
+        {
+          "tolerance_ms": 0.0,
+          "confirmed_false_alarm": 14,
+          "recovered_to_confirmed": [],
+          "annotation_indeterminate": 4,
+          "all_non_event": 18,
+          "recovery_associated": 0,
+          "exposure_hours": 1.173166666666667,
+          "confirmed_false_alarm_rate_per_hour": 11.933513283136806,
+          "annotation_indeterminate_rate_per_hour": 3.4095752237533734,
+          "all_non_event_rate_per_hour": 15.34308850689018
+        },
+        {
+          "tolerance_ms": 10.0,
+          "confirmed_false_alarm": 16,
+          "recovered_to_confirmed": [
+            {
+              "record": "TOP_SPRAY/0shower_fall_left_p02_run02",
+              "episode_no": 20
+            },
+            {
+              "record": "TOP_SPRAY/1shower_bend_left_p02",
+              "episode_no": 1
+            }
+          ],
+          "annotation_indeterminate": 2,
+          "all_non_event": 18,
+          "recovery_associated": 0,
+          "exposure_hours": 1.173166666666667,
+          "confirmed_false_alarm_rate_per_hour": 13.638300895013494,
+          "annotation_indeterminate_rate_per_hour": 1.7047876118766867,
+          "all_non_event_rate_per_hour": 15.34308850689018
+        },
+        {
+          "tolerance_ms": 50.0,
+          "confirmed_false_alarm": 16,
+          "recovered_to_confirmed": [
+            {
+              "record": "TOP_SPRAY/0shower_fall_left_p02_run02",
+              "episode_no": 20
+            },
+            {
+              "record": "TOP_SPRAY/1shower_bend_left_p02",
+              "episode_no": 1
+            }
+          ],
+          "annotation_indeterminate": 2,
+          "all_non_event": 18,
+          "recovery_associated": 0,
+          "exposure_hours": 1.173166666666667,
+          "confirmed_false_alarm_rate_per_hour": 13.638300895013494,
+          "annotation_indeterminate_rate_per_hour": 1.7047876118766867,
+          "all_non_event_rate_per_hour": 15.34308850689018
+        },
+        {
+          "tolerance_ms": 100.0,
+          "confirmed_false_alarm": 16,
+          "recovered_to_confirmed": [
+            {
+              "record": "TOP_SPRAY/0shower_fall_left_p02_run02",
+              "episode_no": 20
+            },
+            {
+              "record": "TOP_SPRAY/1shower_bend_left_p02",
+              "episode_no": 1
+            }
+          ],
+          "annotation_indeterminate": 2,
+          "all_non_event": 18,
+          "recovery_associated": 0,
+          "exposure_hours": 1.173166666666667,
+          "confirmed_false_alarm_rate_per_hour": 13.638300895013494,
+          "annotation_indeterminate_rate_per_hour": 1.7047876118766867,
+          "all_non_event_rate_per_hour": 15.34308850689018
+        }
+      ],
+      "non_event_episode_gaps": [
+        {
+          "record": "TOP_SPRAY/0shower_fall_front_p02",
+          "episode_no": 18,
+          "ready_time_s": 94.2,
+          "coverage_end_s": 95.6,
+          "frozen_category": "annotation_indeterminate",
+          "uncovered_s": 1.3999999999999915,
+          "max_uncovered_gap_s": 1.3999999999999915,
+          "gaps": [
+            {
+              "start_s": 94.2,
+              "end_s": 95.6,
+              "duration_s": 1.3999999999999915
+            }
+          ]
+        },
+        {
+          "record": "TOP_SPRAY/0shower_fall_left_p02_run02",
+          "episode_no": 20,
+          "ready_time_s": 137.8,
+          "coverage_end_s": 139.6,
+          "frozen_category": "annotation_indeterminate",
+          "uncovered_s": 0.009169999999983247,
+          "max_uncovered_gap_s": 0.009169999999983247,
+          "gaps": [
+            {
+              "start_s": 139.59083,
+              "end_s": 139.6,
+              "duration_s": 0.009169999999983247
+            }
+          ]
+        },
+        {
+          "record": "TOP_SPRAY/0shower_sit_right_p02",
+          "episode_no": 1,
+          "ready_time_s": 4.2,
+          "coverage_end_s": 4.6000000000000005,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/0shower_sit_right_p02",
+          "episode_no": 2,
+          "ready_time_s": 125.6,
+          "coverage_end_s": 126.0,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_bend_left_p02",
+          "episode_no": 1,
+          "ready_time_s": 10.2,
+          "coverage_end_s": 11.2,
+          "frozen_category": "annotation_indeterminate",
+          "uncovered_s": 0.0004999999999988347,
+          "max_uncovered_gap_s": 0.0004999999999988347,
+          "gaps": [
+            {
+              "start_s": 10.3725,
+              "end_s": 10.373,
+              "duration_s": 0.0004999999999988347
+            }
+          ]
+        },
+        {
+          "record": "TOP_SPRAY/1shower_fall_left_p02",
+          "episode_no": 49,
+          "ready_time_s": 237.0,
+          "coverage_end_s": 237.8,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_fall_right_p02",
+          "episode_no": 32,
+          "ready_time_s": 164.4,
+          "coverage_end_s": 166.79999999999998,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_fall_right_p02",
+          "episode_no": 52,
+          "ready_time_s": 261.8,
+          "coverage_end_s": 262.4,
+          "frozen_category": "annotation_indeterminate",
+          "uncovered_s": 0.10555999999996857,
+          "max_uncovered_gap_s": 0.10555999999996857,
+          "gaps": [
+            {
+              "start_s": 262.29444,
+              "end_s": 262.4,
+              "duration_s": 0.10555999999996857
+            }
+          ]
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_left_p02",
+          "episode_no": 1,
+          "ready_time_s": 3.2,
+          "coverage_end_s": 3.4000000000000004,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_left_p02",
+          "episode_no": 2,
+          "ready_time_s": 9.8,
+          "coverage_end_s": 10.4,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_left_p02",
+          "episode_no": 3,
+          "ready_time_s": 25.6,
+          "coverage_end_s": 26.6,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "episode_no": 1,
+          "ready_time_s": 10.0,
+          "coverage_end_s": 10.6,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "episode_no": 2,
+          "ready_time_s": 13.4,
+          "coverage_end_s": 14.6,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "episode_no": 3,
+          "ready_time_s": 16.6,
+          "coverage_end_s": 18.2,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "episode_no": 4,
+          "ready_time_s": 20.6,
+          "coverage_end_s": 21.0,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "episode_no": 5,
+          "ready_time_s": 23.2,
+          "coverage_end_s": 23.6,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "episode_no": 6,
+          "ready_time_s": 27.4,
+          "coverage_end_s": 28.0,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "episode_no": 7,
+          "ready_time_s": 34.4,
+          "coverage_end_s": 35.2,
+          "frozen_category": "confirmed_false_alarm",
+          "uncovered_s": 0.0,
+          "max_uncovered_gap_s": 0.0,
+          "gaps": []
+        }
+      ],
+      "label_sources": [
+        {
+          "record": "TOP_SPRAY/0shower_fall_front_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/0shower_fall_front_p02/label.csv",
+          "sha256": "2facf29791cfcda536a88818368bc31f3487ab027d3e139bc89ddb751dcf22a9"
+        },
+        {
+          "record": "TOP_SPRAY/0shower_fall_left_p02_run02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/0shower_fall_left_p02_run02/label.csv",
+          "sha256": "c52b5b89acb345440417b10130b6f87dbf6dd6adc1d451fa5e807f67627e2e71"
+        },
+        {
+          "record": "TOP_SPRAY/0shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/0shower_sit_right_p02/label.csv",
+          "sha256": "a2c12676305f563083188c1c4a891f41c554ca3991a52dafc8c001be0a98997d"
+        },
+        {
+          "record": "TOP_SPRAY/0shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/0shower_sit_right_p02/label.csv",
+          "sha256": "a2c12676305f563083188c1c4a891f41c554ca3991a52dafc8c001be0a98997d"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_bend_left_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_bend_left_p02/label.csv",
+          "sha256": "7b8535c4a6c53589560b9a53cc36e0dffacef3d7db0cd84e67028820b21e7a55"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_fall_left_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_fall_left_p02/label.csv",
+          "sha256": "5f8c25a885993df4337c255f59fa9e345998b6a23693d52d2e28be0b0eed6e9d"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_fall_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_fall_right_p02/label.csv",
+          "sha256": "1c780079a47a96d7a79c512e63ff2563c41bde081a39c13f6b0af338e99e78f4"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_fall_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_fall_right_p02/label.csv",
+          "sha256": "1c780079a47a96d7a79c512e63ff2563c41bde081a39c13f6b0af338e99e78f4"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_left_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_left_p02/label.csv",
+          "sha256": "5781ecb7e9133eb40464005666a00081a0f225b23e96f7ec588fb61ded5495ac"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_left_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_left_p02/label.csv",
+          "sha256": "5781ecb7e9133eb40464005666a00081a0f225b23e96f7ec588fb61ded5495ac"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_left_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_left_p02/label.csv",
+          "sha256": "5781ecb7e9133eb40464005666a00081a0f225b23e96f7ec588fb61ded5495ac"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_right_p02/label.csv",
+          "sha256": "df6045c953e9bb0bc382f01900326da9341c319dff60eba721bea43afbced552"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_right_p02/label.csv",
+          "sha256": "df6045c953e9bb0bc382f01900326da9341c319dff60eba721bea43afbced552"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_right_p02/label.csv",
+          "sha256": "df6045c953e9bb0bc382f01900326da9341c319dff60eba721bea43afbced552"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_right_p02/label.csv",
+          "sha256": "df6045c953e9bb0bc382f01900326da9341c319dff60eba721bea43afbced552"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_right_p02/label.csv",
+          "sha256": "df6045c953e9bb0bc382f01900326da9341c319dff60eba721bea43afbced552"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_right_p02/label.csv",
+          "sha256": "df6045c953e9bb0bc382f01900326da9341c319dff60eba721bea43afbced552"
+        },
+        {
+          "record": "TOP_SPRAY/1shower_sit_right_p02",
+          "path": "02_Data/bathroom_fall/data/TOP_SPRAY/1shower_sit_right_p02/label.csv",
+          "sha256": "df6045c953e9bb0bc382f01900326da9341c319dff60eba721bea43afbced552"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "sklearn": "1.7.2",
+  "h5py": "3.16.0",
+  "hgb_params": {
+    "learning_rate": 0.06,
+    "max_iter": 250,
+    "max_leaf_nodes": 31,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "train_rows": 22810,
+  "train_positive_rows": 1356,
+  "train_records": 24,
+  "validation_records": 15,
+  "test_records": 33,
+  "raw_score_range_train": [
+    1.4343861635211008e-05,
+    0.9999041716531248
+  ]
+}

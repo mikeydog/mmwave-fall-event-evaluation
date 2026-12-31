@@ -1,0 +1,29 @@
+{
+  "evidence_operation": "fixed P02 generated alarm episodes; only counterfactual attribution definitions change; no score/threshold/alarm regeneration",
+  "rule": {
+    "threshold": 0.2,
+    "smoothing": 5,
+    "min_run": 3
+  },
+  "N_alarm_episodes": 232,
+  "T_hours_decision_time": 1.173166666666667,
+  "all_episodes": 232,
+  "event_associated": 214,
+  "non_event_all": 18,
+  "confirmed_false_alarm": 14,
+  "recovery_associated_primary": 0,
+  "annotation_indeterminate": 4,
+  "non_event_overlapping_getup_recovery": 0,
+  "non_event_rate_per_hour": 15.34308850689018,
+  "confirmed_false_alarm_rate_per_hour": 11.933513283136806,
+  "recovery_associated_rate_per_hour": 0.0,
+  "annotation_indeterminate_rate_per_hour": 3.4095752237533734,
+  "getup_only_sensitivity": {
+    "recovery_count_if_getup_only_is_recovery": 0,
+    "rate_per_hour": 0.0,
+    "note": "Counts non-event episodes overlapping the get-up-only post-fall recovery set; primary category counts still use lying+get-up priority. This is not a separately reclassified confirmed-FAR denominator."
+  },
+  "rate_difference_all_minus_confirmed_per_hour": 3.4095752237533734,
+  "rate_difference_explained_by_recovery_plus_indeterminate_per_hour": 3.4095752237533734,
+  "boundary": "Recovery is an offline post-fall annotation attribution, not a clinical recovery estimate; non-event alarms are not all human-verified errors."
+}

@@ -1,0 +1,15 @@
+{
+  "data_root": "/mnt/e/跌倒检测/02_Data/bathroom_fall/data",
+  "records_manifest": "/mnt/e/跌倒检测/03_Code/bathroom_fall_replication_v1/protocol/inputs/01_记录清单.csv",
+  "falls_manifest": "/mnt/e/跌倒检测/03_Code/bathroom_fall_replication_v1/protocol/inputs/02_跌倒时限清单.csv",
+  "output_dir": "/mnt/e/跌倒检测/04_Experiments/bathroom_fall_replication_v1/run_20261228_03",
+  "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "argv": [
+    "run_hgb_replication.py",
+    "--data-root",
+    "/mnt/e/跌倒检测/02_Data/bathroom_fall/data",
+    "--output-dir",
+    "/mnt/e/跌倒检测/04_Experiments/bathroom_fall_replication_v1/run_20261228_03"
+  ]
+}

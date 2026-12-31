@@ -1,0 +1,5 @@
+﻿budget_per_hour,lowest_far_rule_false_alarms_per_hour,status,test_subject,validation_eligible_rule_count,included_in_test_evaluation,exclusion_reason
+2.0,1.274065685164213,eligible_validation_rule_selected,sub-A,11,True,
+2.0,4.965908643045757,no_eligible_validation_rule,sub-B,0,False,"no validation rule within the primary false-alarm budget; missing by feasibility, not a negative test result"
+2.0,0.5722642589177847,eligible_validation_rule_selected,sub-C,5,True,
+2.0,0.5609049266149387,eligible_validation_rule_selected,sub-D,37,True,

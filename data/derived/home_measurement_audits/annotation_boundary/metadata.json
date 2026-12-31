@@ -1,0 +1,41 @@
+{
+  "analysis": "v5_annotation_boundary_association_sensitivity_posthoc",
+  "execution": "user-run secondary analysis; no fitting/reselection/re-scoring",
+  "primary_post_event_seconds": 1.0,
+  "timely_interval": "closed [used_event_start, used_event_end + 1 s]",
+  "axes": [
+    "start",
+    "end"
+  ],
+  "deltas_seconds": [
+    -0.4,
+    -0.2,
+    0.0,
+    0.2,
+    0.4
+  ],
+  "end_axis_moves_primary_grace_with_end": true,
+  "recovery_and_annotation_invalid_flags_held_at_original_values": true,
+  "effective_monitoring_time_held_at_original_formal_value": true,
+  "interpretation": "post-hoc boundary-association robustness, not annotator-error prevalence",
+  "inputs": {
+    "alarms_test.csv": {
+      "path": "/mnt/e/跌倒检测/04_Experiments/mmadl_geom_v1/v5_three_tier_evaluation_1s_backward/evaluation_from_complete_score_archive_label1s/formal_main/alarms_test.csv",
+      "sha256": "ff624de29dab000022435524115222acb429b689e89c58ff34fc0056b9b32b6f"
+    },
+    "events_test.csv": {
+      "path": "/mnt/e/跌倒检测/04_Experiments/mmadl_geom_v1/v5_three_tier_evaluation_1s_backward/evaluation_from_complete_score_archive_label1s/formal_main/events_test.csv",
+      "sha256": "7c57dcddc6ebd9ced6ebc546429642e7dedf05cfff286162afc57994b0027039"
+    },
+    "per_person_test.csv": {
+      "path": "/mnt/e/跌倒检测/04_Experiments/mmadl_geom_v1/v5_three_tier_evaluation_1s_backward/evaluation_from_complete_score_archive_label1s/formal_main/per_person_test.csv",
+      "sha256": "8ca76cdfd7d1e4d87d9d6307725844c3b1f76a267289b79535ed319b4c04e469"
+    }
+  },
+  "outputs": {
+    "annotation_boundary_summary.csv": "5575fd4daf3beb14244039c77fc1e4d088f6e1de055aeb3c44d9a1a9c089bcdc",
+    "annotation_boundary_per_subject.csv": "cd1d1d04ad82f62e31b31576d87e3201b7a562bcaaf2e57e59e93d67a12a5fbb",
+    "annotation_boundary_changed_events.csv": "fb2b7ae8c03c98f7eb239ae94de2cdd7d721b0218bf426bcf24f6640c05191d0",
+    "annotation_boundary_changed_alarm_attribution.csv": "06be50bd02ae02fb1629706f1ca5196602d3a90b5eb2aac9b95475f2542bf00a"
+  }
+}

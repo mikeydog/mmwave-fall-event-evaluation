@@ -1,0 +1,29 @@
+{
+  "primary_all_annotated_p02": {
+    "N": 301,
+    "H_0.5s": 205,
+    "H_1s": 207,
+    "recall_0.5s_percent": 68.10631229235881,
+    "recall_1s_percent": 68.77076411960132,
+    "delta_pp_1s_minus_0.5s": 0.6644518272425249,
+    "newly_timely_at_1s": 2,
+    "onset_before_first_ready_events": 10,
+    "deadline_1s_after_record_coverage_events": 0
+  },
+  "sensitivity_fully_monitorable": {
+    "N": 291,
+    "H_0.5s": 205,
+    "H_1s": 207,
+    "recall_0.5s_percent": 70.44673539518901,
+    "recall_1s_percent": 71.1340206185567,
+    "delta_pp_1s_minus_0.5s": 0.6872852233676976,
+    "newly_timely_at_1s": 2,
+    "onset_before_first_ready_events": 0,
+    "deadline_1s_after_record_coverage_events": 0
+  },
+  "definitions": {
+    "primary_all_annotated_p02": "all annotated falls in included P02 records; startup events retained and counted according to observed first-ready times",
+    "fully_monitorable": "onset >= first score time (2.0 s) and end+1.0 <= end of last decision coverage; the same subset is used for both deadlines",
+    "timely": "any first alarm output-ready time within closed [onset, end+delta]"
+  }
+}

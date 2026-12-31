@@ -1,0 +1,105 @@
+{
+  "audit_only": true,
+  "no_radar_matrices_read": true,
+  "n_records_source": 90,
+  "n_falls_source": 750,
+  "n_roles": {
+    "test_p02": 33,
+    "train": 24,
+    "validation": 15,
+    "negative_p03": 6,
+    "excluded_unlabeled": 6,
+    "negative_empty": 5,
+    "excluded_qc": 1
+  },
+  "role_summary": [
+    {
+      "role": "train",
+      "records": 24,
+      "radar_frames": 92165,
+      "decision_scores": 22810,
+      "exposure_hours_decision_time": 1.2672222222222222,
+      "falls_included": 334,
+      "falls_excluded_qc": 0,
+      "startup_events": 1
+    },
+    {
+      "role": "validation",
+      "records": 15,
+      "radar_frames": 30645,
+      "decision_scores": 7517,
+      "exposure_hours_decision_time": 0.41761111111111116,
+      "falls_included": 80,
+      "falls_excluded_qc": 0,
+      "startup_events": 4
+    },
+    {
+      "role": "test_p02",
+      "records": 33,
+      "radar_frames": 85734,
+      "decision_scores": 21117,
+      "exposure_hours_decision_time": 1.1731666666666667,
+      "falls_included": 301,
+      "falls_excluded_qc": 0,
+      "startup_events": 10
+    },
+    {
+      "role": "negative_p03",
+      "records": 6,
+      "radar_frames": 17786,
+      "decision_scores": 4388,
+      "exposure_hours_decision_time": 0.2437777777777778,
+      "falls_included": 0,
+      "falls_excluded_qc": 0,
+      "startup_events": 0
+    },
+    {
+      "role": "negative_empty",
+      "records": 5,
+      "radar_frames": 6000,
+      "decision_scores": 1450,
+      "exposure_hours_decision_time": 0.08055555555555556,
+      "falls_included": 0,
+      "falls_excluded_qc": 0,
+      "startup_events": 0
+    },
+    {
+      "role": "excluded_unlabeled",
+      "records": 6,
+      "radar_frames": 16124,
+      "decision_scores": 3971,
+      "exposure_hours_decision_time": 0.22061111111111112,
+      "falls_included": 0,
+      "falls_excluded_qc": 0,
+      "startup_events": 0
+    },
+    {
+      "role": "excluded_qc",
+      "records": 1,
+      "radar_frames": 1079,
+      "decision_scores": 260,
+      "exposure_hours_decision_time": 0.014444444444444444,
+      "falls_included": 0,
+      "falls_excluded_qc": 35,
+      "startup_events": 0
+    }
+  ],
+  "p02_fully_monitorable_sensitivity_N": 291,
+  "p02_all_annotated_N": 301,
+  "p02_startup_events": 10,
+  "p02_deadline_after_record_events": 0,
+  "qc_excluded_record": {
+    "record": "TOP_SPRAY/0shower_fall_front_p01_run01",
+    "radar_frames": 1079,
+    "radar_nominal_s": 53.95,
+    "latest_label_end_s": 187.23833,
+    "falls_entire_record_excluded": 35,
+    "of_which_start_beyond_radar": 26,
+    "disposition": "exclude whole record; do not count as model misses; no time-axis compression"
+  },
+  "exposure_note": "Decision-time T counts every produced score after warm-up at 0.2 s. It is not raw recording duration or a label-dependent continuously valid window.",
+  "warning_counts": {
+    "source_rows_with_review_note": 46,
+    "source_warnings_are_review_flags_not_automatic_exclusions": true
+  }
+}

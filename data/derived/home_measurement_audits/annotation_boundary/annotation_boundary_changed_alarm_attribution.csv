@@ -1,0 +1,16 @@
+﻿model,axis,delta_s,episode_key,recording_id,test_subject,start_time,end_time,decision_time,perturbed_alarm_class,matched_event_keys,original_alarm_class
+hgb,end,-0.4,room-02_sub-C@8,room-02_sub-C,sub-C,1742750391.8,1742750392.8,1742750392.2,recovery_associated,,event_associated
+hgb,end,-0.4,room-02_sub-C@9,room-02_sub-C,sub-C,1742750482,1742750483.2,1742750482.4,recovery_associated,,event_associated
+hgb,end,-0.4,room-02_sub-D@6,room-02_sub-D,sub-D,1742754181.45,1742754181.65,1742754181.65,recovery_associated,,event_associated
+hgb,end,-0.4,room-03_sub-A@3,room-03_sub-A,sub-A,1742240360.35,1742240361.35,1742240360.55,recovery_associated,,event_associated
+hgb,end,-0.4,room-04_sub-A@0,room-04_sub-A,sub-A,1742489628.3,1742489629.1,1742489628.5,recovery_associated,,event_associated
+hgb,end,-0.2,room-04_sub-A@0,room-04_sub-A,sub-A,1742489628.3,1742489629.1,1742489628.5,recovery_associated,,event_associated
+hgb,end,0.4,room-04_sub-A@2,room-04_sub-A,sub-A,1742489659.5,1742489659.9,1742489659.7,event_associated,room-04_sub-A@1742489656.624335527,recovery_associated
+lr,end,-0.4,room-01_sub-D@4,room-01_sub-D,sub-D,1742747914.4,1742747915,1742747914.8,recovery_associated,,event_associated
+lr,end,-0.4,room-02_sub-A@8,room-02_sub-A,sub-A,1742236048.8,1742236049.4,1742236049.2,recovery_associated,,event_associated
+lr,end,-0.4,room-03_sub-B@7,room-03_sub-B,sub-B,1742242209.95,1742242210.35,1742242210.35,recovery_associated,,event_associated
+lr,end,-0.4,room-04_sub-A@0,room-04_sub-A,sub-A,1742489628.3,1742489628.9,1742489628.7,recovery_associated,,event_associated
+lr,end,-0.2,room-04_sub-A@0,room-04_sub-A,sub-A,1742489628.3,1742489628.9,1742489628.7,recovery_associated,,event_associated
+lr,end,0.2,room-03_sub-A@5,room-03_sub-A,sub-A,1742240782.95,1742240785.15,1742240783.35,event_associated,room-03_sub-A@1742240780.764082909,recovery_associated
+lr,end,0.4,room-03_sub-A@5,room-03_sub-A,sub-A,1742240782.95,1742240785.15,1742240783.35,event_associated,room-03_sub-A@1742240780.764082909,recovery_associated
+xgb,end,-0.4,room-02_sub-D@6,room-02_sub-D,sub-D,1742754015.65,1742754016.05,1742754016.05,recovery_associated,,event_associated

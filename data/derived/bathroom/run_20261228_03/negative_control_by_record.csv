@@ -1,0 +1,12 @@
+﻿control_role,record,alarm_episodes,exposure_hours_decision_time,alarm_episodes_per_hour
+negative_p03,TOP_SPRAY/0shower_crouch_front_p03,15,0.052555555555555564,285.41226215644815
+negative_p03,TOP_SPRAY/0shower_crouch_left_p03,10,0.03027777777777778,330.27522935779814
+negative_p03,TOP_SPRAY/0shower_crouch_right_p03,23,0.03488888888888889,659.2356687898089
+negative_p03,TOP_SPRAY/1shower_crouch_front_p03,16,0.03822222222222222,418.60465116279073
+negative_p03,TOP_SPRAY/1shower_crouch_left_p03,2,0.042055555555555554,47.55614266842801
+negative_p03,TOP_SPRAY/1shower_crouch_right_p03,40,0.04577777777777778,873.7864077669902
+negative_empty,SIDE_SPRAY/1shower_mode_a_no_person,0,0.02722222222222222,0.0
+negative_empty,SIDE_SPRAY/1shower_mode_b_noperson,0,0.013333333333333334,0.0
+negative_empty,SIDE_SPRAY/1shower_mode_c_noperson,0,0.013333333333333334,0.0
+negative_empty,SIDE_SPRAY/1shower_mode_d_noperson,0,0.013333333333333334,0.0
+negative_empty,SIDE_SPRAY/1shower_mode_e_noperson,0,0.013333333333333334,0.0

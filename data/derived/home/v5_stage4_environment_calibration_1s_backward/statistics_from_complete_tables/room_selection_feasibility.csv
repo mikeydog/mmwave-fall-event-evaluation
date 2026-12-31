@@ -1,0 +1,5 @@
+﻿design,scheduled_folds,evaluated_folds,infeasible_at_2_per_hour_folds,selection_complete,handling
+room_shared_fixed10,14,14,0,True,all scheduled arms had a rule within budget
+room_disjoint_fixed10,14,14,0,True,all scheduled arms had a rule within budget
+rotation_matrix_fixed10,56,50,6,False,"no rule within budget; held-out test not evaluated, no fallback or budget relaxation"
+matched_room_nested_weight,48,48,0,True,all scheduled arms had a rule within budget
