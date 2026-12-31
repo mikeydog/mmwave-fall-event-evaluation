@@ -1,0 +1,4 @@
+# Preserve the exact released bytes on every platform so CHECKSUMS.sha256
+# verifies the same way on Windows, macOS, and Linux.
+* -text
+*.png binary
